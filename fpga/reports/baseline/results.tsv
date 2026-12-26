@@ -1,0 +1,5 @@
+run	period_ns	setup_slack_ns	hold_slack_ns
+baseline	15.625	-5.267	0.083
+probe	21.142	-0.252	0.108
+tighten	21.242	-0.260	0.108
+relax	21.892	0.023	0.108

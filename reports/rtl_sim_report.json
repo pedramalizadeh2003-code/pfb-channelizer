@@ -1,0 +1,115 @@
+{
+  "simulator": "GHDL 6.1.0 (6.0.0.r794.g4422d603f.dirty) [Dunoon edition]",
+  "summary": {
+    "scenarios": 12,
+    "total_outputs": 7744,
+    "stall_hold_checks": 4758,
+    "errors": 0
+  },
+  "timing_cycles": {
+    "first_in_to_first_out": 126,
+    "last_in_to_first_out": 63,
+    "frame_period_in": 64,
+    "frame_period_out": 64,
+    "frame0_out_span": 64
+  },
+  "sustained_cycles_per_sample": 1.0,
+  "mid_frame_reset_discard": "OK",
+  "output_reset_discard": "OK",
+  "fft_reset_discard": "OK",
+  "continuous_input_and_output": [
+    "zero",
+    "tone_pos_bin7"
+  ],
+  "scenarios": [
+    {
+      "name": "zero",
+      "in_samples": 640,
+      "out_samples": 640,
+      "cycles": 766,
+      "warmup_done": "'1'"
+    },
+    {
+      "name": "impulse",
+      "in_samples": 640,
+      "out_samples": 640,
+      "cycles": 1807,
+      "warmup_done": "'1'"
+    },
+    {
+      "name": "tone_pos_bin7",
+      "in_samples": 640,
+      "out_samples": 640,
+      "cycles": 766,
+      "warmup_done": "'1'"
+    },
+    {
+      "name": "tone_neg_bin53",
+      "in_samples": 640,
+      "out_samples": 640,
+      "cycles": 766,
+      "warmup_done": "'1'"
+    },
+    {
+      "name": "tone_nyquist_bin32",
+      "in_samples": 640,
+      "out_samples": 640,
+      "cycles": 1992,
+      "warmup_done": "'1'"
+    },
+    {
+      "name": "tone_boundary_10p5",
+      "in_samples": 640,
+      "out_samples": 640,
+      "cycles": 766,
+      "warmup_done": "'1'"
+    },
+    {
+      "name": "multitone",
+      "in_samples": 640,
+      "out_samples": 640,
+      "cycles": 886,
+      "warmup_done": "'1'"
+    },
+    {
+      "name": "near_fullscale_dc",
+      "in_samples": 640,
+      "out_samples": 640,
+      "cycles": 1842,
+      "warmup_done": "'1'"
+    },
+    {
+      "name": "saturation_stress",
+      "in_samples": 640,
+      "out_samples": 640,
+      "cycles": 886,
+      "warmup_done": "'1'"
+    },
+    {
+      "name": "rounding_stress",
+      "in_samples": 640,
+      "out_samples": 640,
+      "cycles": 766,
+      "warmup_done": "'1'"
+    },
+    {
+      "name": "random_iq_seeded",
+      "in_samples": 768,
+      "out_samples": 768,
+      "cycles": 2140,
+      "warmup_done": "'1'"
+    },
+    {
+      "name": "post_reset_bin23",
+      "in_samples": 576,
+      "out_samples": 576,
+      "cycles": 702,
+      "warmup_done": "'1'"
+    }
+  ],
+  "vector_saturation_summary": {
+    "total_sat_pfb": 0,
+    "total_sat_fft": 0,
+    "total_sat_out": 10
+  }
+}

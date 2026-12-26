@@ -1,0 +1,81 @@
+{
+  "config": {
+    "num_channels": 64,
+    "taps_per_phase": 8,
+    "total_taps": 512,
+    "sample_rate_hz": 64000000.0,
+    "channel_spacing_hz": 1000000.0,
+    "kaiser_beta": 6.5,
+    "cutoff_norm_cycles_per_sample": 0.0078125
+  },
+  "normalization": "prototype sum(h)=1.0; frequency response normalized to DC=0 dB; multi-tone dBFS relative to full-scale 1.0 (32768)",
+  "thresholds": {
+    "passband_edge_frac_of_channel": 0.35,
+    "adjacent_band_half_width_frac": 0.25,
+    "max_passband_droop_db": 1.0,
+    "min_adjacent_band_rejection_db": 55.0,
+    "min_adjacent_center_rejection_db": 70.0,
+    "min_stopband_rejection_db": 65.0,
+    "min_fixed_vs_float_sqnr_db": 68.0,
+    "max_fixed_vs_float_abs_err": 0.001
+  },
+  "prototype_metrics": {
+    "dc_gain": 0.9999999999999998,
+    "passband_edge_hz": 350000.0,
+    "passband_droop_db": 0.5540865191800157,
+    "edge_half_channel_db": -6.023180328917171,
+    "adjacent_band_rejection_db": 57.87096830658372,
+    "adjacent_center_rejection_db": 76.99719751663122,
+    "stopband_rejection_db": 75.0903844244234
+  },
+  "fixed_vs_float": {
+    "sqnr_db": 70.921883320643,
+    "max_abs_err": 5.832429779384473e-05,
+    "rms_err": 2.3266612539578325e-05,
+    "pfb_acc_max_abs": 593480331.0,
+    "pfb_sat_count": 0.0,
+    "fft_sat_count": 0.0,
+    "out_sat_count": 0.0
+  },
+  "multitone": {
+    "tones": [
+      {
+        "bin": 0,
+        "freq_hz": 0.0,
+        "amp": 0.14
+      },
+      {
+        "bin": 5,
+        "freq_hz": 5000000.0,
+        "amp": 0.18
+      },
+      {
+        "bin": 19,
+        "freq_hz": 19000000.0,
+        "amp": 0.12
+      },
+      {
+        "bin": 32,
+        "freq_hz": -32000000.0,
+        "amp": 0.1
+      },
+      {
+        "bin": 45,
+        "freq_hz": -19000000.0,
+        "amp": 0.16
+      },
+      {
+        "bin": 61,
+        "freq_hz": -3000000.0,
+        "amp": 0.15
+      }
+    ],
+    "min_active_db": -19.999469871546843,
+    "max_inactive_db": -90.30899869919436,
+    "active_vs_spur_margin_db": 70.30952882764751
+  },
+  "plots": {
+    "frequency_response": "reports/frequency_response.png",
+    "multitone_output": "reports/multitone_output.png"
+  }
+}

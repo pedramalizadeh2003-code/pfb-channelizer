@@ -1,0 +1,56 @@
+{
+  "name": "pfb_channelizer_64",
+  "version": "1.0.0",
+  "num_channels": 64,
+  "taps_per_phase": 8,
+  "decimation": 64,
+  "sample_rate_hz": 64000000.0,
+  "prototype_filter": {
+    "method": "kaiser_sinc",
+    "cutoff_norm_cycles_per_sample": 0.0078125,
+    "kaiser_beta": 6.5,
+    "unity_dc_gain": true,
+    "comment": "cutoff = 0.5 / M = 1 / 128 cycles/sample (-6 dB near channel edge); L = P * M = 512 taps"
+  },
+  "fixed_point": {
+    "input_width": 16,
+    "input_frac_bits": 15,
+    "coeff_scale_factor": 64,
+    "coeff_width": 16,
+    "coeff_frac_bits": 14,
+    "pfb_acc_width": 36,
+    "pfb_out_width": 18,
+    "pfb_out_frac_bits": 15,
+    "twiddle_width": 16,
+    "twiddle_frac_bits": 15,
+    "fft_internal_width": 18,
+    "fft_internal_frac_bits": 15,
+    "fft_mult_width": 35,
+    "fft_stage_shift": 1,
+    "output_width": 16,
+    "output_frac_bits": 15,
+    "rounding": "round_half_to_even",
+    "saturation": "twos_complement_clip"
+  },
+  "warmup": {
+    "valid_after_reset_frames": 8,
+    "comment": "First P-1 (7) frames have incomplete filter history; frame index 7 (8th frame) is first steady-state frame. RTL outputs every completed frame after reset with exact same zero-initialized state as fixed_model; discard_incomplete_on_reset=true guarantees mid-frame resets drop partial input frames."
+  },
+  "fft_convention": {
+    "direction": "forward",
+    "sign": "exp(-j*2*pi*k*q/M)",
+    "bin_order": "natural",
+    "freq_mapping": "0..31 -> +k*fs/64; 32 -> -fs/2; 33..63 -> (k-64)*fs/64"
+  },
+  "dsp_thresholds": {
+    "passband_edge_frac_of_channel": 0.35,
+    "adjacent_band_half_width_frac": 0.25,
+    "max_passband_droop_db": 1.0,
+    "min_adjacent_band_rejection_db": 55.0,
+    "min_adjacent_center_rejection_db": 70.0,
+    "min_stopband_rejection_db": 65.0,
+    "min_fixed_vs_float_sqnr_db": 68.0,
+    "max_fixed_vs_float_abs_err": 0.001
+  },
+  "seed": 20261226
+}

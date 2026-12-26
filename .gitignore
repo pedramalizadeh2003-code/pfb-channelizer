@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.pytest_cache/
+/build/
+/fpga/.Xil/
+/fpga/*.dcp
+/fpga/*.jou
+/fpga/*.log
+/fpga/*.str
+/fpga/*.pb
+/fpga/*.rpt
+/fpga/vivado*.backup.*
